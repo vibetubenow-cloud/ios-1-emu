@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <title>Baldi's Basics</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="importmap">{ "imports": { "three": "https://esm.sh/three@0.170.0" } }</script>
+</head>
+<body>
+  <canvas id="view"></canvas>
+
+  <div id="hud" hidden>
+    <div id="nbCount">0/7 Notebooks</div>
+    <div id="stamina"><i></i></div>
+    <div id="timer"></div>
+    <div id="msg"></div>
+    <div id="items">
+      <div id="slots"><b data-i="0"></b><b data-i="1"></b><b data-i="2"></b></div>
+      <div id="itemName">Nothing</div>
+    </div>
+    <div id="touch">
+      <div id="stick"><i></i></div>
+      <button id="useBtn" class="ios" type="button">Use</button>
+      <button id="runBtn" class="ios" type="button">Run</button>
+    </div>
+  </div>
+
+  <div id="math" hidden>
+    <div class="yctp">
+      <div class="hole screen"><div id="mathText"></div></div>
+      <div class="hole m1"><span class="mark"></span></div>
+      <div class="hole m2"><span class="mark"></span></div>
+      <div class="hole m3"><span class="mark"></span></div>
+      <div class="hole face"><img id="mathFace" alt=""></div>
+      <div class="hole answer"><div id="mathAnswer"></div></div>
+      <div class="pad">
+        <button class="ios key" data-v="7">7</button><button class="ios key" data-v="8">8</button><button class="ios key" data-v="9">9</button>
+        <button class="ios key" data-v="4">4</button><button class="ios key" data-v="5">5</button><button class="ios key" data-v="6">6</button>
+        <button class="ios key" data-v="1">1</button><button class="ios key" data-v="2">2</button><button class="ios key" data-v="3">3</button>
+        <button class="ios key" data-v="c">C</button><button class="ios key" data-v="0">0</button><button class="ios key" data-v="-">−</button>
+        <button class="ios blue ok" data-v="ok">OK</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="rope" hidden>
+    <img id="ropeImg" alt="">
+    <div id="ropeCount">0/5</div>
+    <button id="jumpBtn" class="ios" type="button">Jump</button>
+  </div>
+
+  <div id="screen" class="title">
+    <button id="screenText" class="ios big" type="button">Tap to start</button>
+  </div>
+
+  <script type="module" src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+* { box-sizing: border-box; }
+html, body { width: 100%; height: 100%; margin: 0; overflow: hidden; background: #000; overscroll-behavior: none; }
+body { display: flex; flex-direction: row; }
+
+/* The phone screen keeps the real 320x480 (2:3) shape, centred in the space left of the side bar. */
+#stage { flex: 1; min-width: 0; min-height: 0; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.fullscreen-screen {
+  position: relative; z-index: 1; display: block; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  image-rendering: pixelated;
+}
+.roblox-renderer { position: absolute; z-index: 0; display: block; pointer-events: none; }
+.stickman-layer { image-rendering: pixelated; }
+
+/* Side bar: Home, charger, Sleep/Wake */
+.sidebar {
+  flex: none; width: 64px; display: flex; flex-direction: column; align-items: center; gap: 10px;
+  padding: 12px 0; border-left: 2px solid #2b2d31; background: #0b0c0e;
+}
+.side-btn {
+  width: 46px; height: 46px; padding: 0; border: 0; border-radius: 12px; background: transparent; color: #c8cace;
+  cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
+  display: grid; place-items: center; transition: background .12s, color .12s, transform .08s;
+}
+.side-btn svg { width: 28px; height: 28px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.side-btn:hover { background: #1c1e22; color: #fff; }
+.side-btn.pressed { transform: scale(.92); background: #26292e; color: #fff; }
+.side-btn.on { color: #7bd96a; }
+
+/* Tall portrait screens (phones): the bar sits along the bottom instead. */
+@media (max-aspect-ratio: 3/4) {
+  body { flex-direction: column; }
+  .sidebar { width: auto; height: calc(64px + env(safe-area-inset-bottom)); flex-direction: row; justify-content: center; gap: 28px; padding: 0 12px env(safe-area-inset-bottom); border-left: 0; border-top: 2px solid #2b2d31; }
+}
+
+/* The iPhone OS 1.0 firmware's own fonts (Helvetica repaired with an OS/2 table so browsers accept it) */
+@font-face { font-family: 'iPhone Helvetica'; src: url('fonts/Helvetica.ttf') format('truetype'); font-weight: 100 500; }
+@font-face { font-family: 'iPhone Helvetica'; src: url('fonts/HelveticaBold.ttf') format('truetype'); font-weight: 600 900; }
+@font-face { font-family: 'LockClock'; src: url('fonts/LockClock.ttf') format('truetype'); }
+
+/* In-screen web page used by Safari, YouTube and Maps */
+.webview { position: fixed; z-index: 5; border: 0; background: #fff; }
+.webview-overlay { position: fixed; z-index: 6; pointer-events: none; }
+.stickman-layer { position: fixed; z-index: 7; pointer-events: none; }

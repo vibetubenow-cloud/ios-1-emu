@@ -1,0 +1,83 @@
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+html, body { margin: 0; height: 100%; overflow: hidden; background: #000; font-family: "Baldi Comic", "Comic Sans MS", cursive, sans-serif; font-weight: bold; touch-action: none; }
+#view { position: fixed; inset: 0; width: 100%; height: 100%; display: block; image-rendering: pixelated; }
+[hidden] { display: none !important; }
+
+@font-face { font-family: 'Baldi Comic'; src: url('../../fonts/ComicNeue-Bold.ttf') format('truetype'); }
+@font-face { font-family: 'iPhone Helvetica'; src: url('../../fonts/Helvetica.ttf') format('truetype'); font-weight: 100 500; }
+@font-face { font-family: 'iPhone Helvetica'; src: url('../../fonts/HelveticaBold.ttf') format('truetype'); font-weight: 600 900; }
+
+/* iPhone OS 1.0 buttons: glossy steel-blue, blue when pressed or on; light keys for the keypad. */
+.ios { font: 700 15px 'iPhone Helvetica', Helvetica, Arial, sans-serif; color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.55);
+  border: 1px solid rgba(25,35,52,.92); border-radius: 8px; padding: 0 12px; cursor: pointer;
+  background: linear-gradient(#a9b7ca, #7488a5 50%, #5c7496 50%, #50698d);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.5), 0 1px 3px rgba(0,0,0,.45); }
+.ios:active, .ios.on { background: linear-gradient(#89acf2, #3f7ae6 50%, #2c66d9 50%, #2459c9); }
+.ios.blue { background: linear-gradient(#89acf2, #3f7ae6 50%, #2c66d9 50%, #2459c9); }
+.ios.blue:active { background: linear-gradient(#5d84cf, #24539f 50%, #1b4790 50%, #183f80); }
+.ios.key { color: #1f2326; text-shadow: 0 1px 0 rgba(255,255,255,.8); border-color: rgba(60,64,70,.9); padding: 0;
+  background: linear-gradient(#fdfdfd, #e9eaec 50%, #d6d8dc 50%, #c8cbd0); }
+.ios.key:active { color: #fff; text-shadow: 0 -1px 0 rgba(0,0,0,.5); background: linear-gradient(#89acf2, #3f7ae6 50%, #2c66d9 50%, #2459c9); }
+
+#hud { position: fixed; inset: 0; pointer-events: none; color: #000;
+  --t: max(6px, env(safe-area-inset-top)); --r: max(6px, env(safe-area-inset-right)); --b: max(10px, env(safe-area-inset-bottom)); --l: max(6px, env(safe-area-inset-left)); }
+/* Laid out like the original: count top-left, stamina top-centre, item tray top-right. */
+#nbCount { position: absolute; top: var(--t); left: var(--l); font-size: 17px; font-weight: bold; color: #000; text-shadow: -1px 0 #fff, 1px 0 #fff, 0 -1px #fff, 0 1px #fff; }
+#stamina { position: absolute; top: calc(var(--t) + 26px); left: var(--l); width: 26%; height: 9px; background: #300; border: 2px solid #000; }
+#stamina i { display: block; height: 100%; width: 100%; background: #2d2; }
+#timer { position: absolute; top: calc(var(--t) + 42px); left: var(--l); color: #f22; font-size: 22px; font-weight: bold; text-shadow: 1px 1px 0 #000; }
+#msg { position: absolute; top: 34%; left: 0; right: 0; text-align: center; color: #fff; text-shadow: 0 0 3px #000, 1px 1px 0 #000; font-size: 16px; font-weight: bold; padding: 0 10px; }
+#items { position: absolute; top: var(--t); right: var(--r); width: min(46%, 190px); display: flex; flex-direction: column; align-items: flex-end; gap: 1px; }
+#slots { position: relative; width: 100%; aspect-ratio: 256 / 114; pointer-events: auto; background: url(tex/items-hud.png) center/100% 100% no-repeat; }
+#slots b { position: absolute; z-index: -1; background: #fff center/70% no-repeat; }
+/* Sized to the frame's three holes (items-hud.png), a little larger so the frame hides the edges. */
+#slots b:nth-child(1) { left: 17.2%; top: 9.6%; width: 20.7%; height: 51%; }
+#slots b:nth-child(2) { left: 47.6%; top: 16.7%; width: 20%; height: 44%; }
+#slots b:nth-child(3) { left: 76.2%; top: 16.7%; width: 21.1%; height: 44%; }
+#slots { isolation: isolate; }
+#slots b.sel { background-color: #f33; }
+#itemName { color: #000; font-size: 13px; font-weight: bold; text-shadow: -1px 0 #fff, 1px 0 #fff, 0 -1px #fff, 0 1px #fff; padding-right: 6px; }
+
+#touch { position: absolute; inset: 0; }
+#stick { position: absolute; left: calc(var(--l) + 6px); bottom: calc(var(--b) + 6px); width: 116px; height: 116px; border-radius: 50%; border: 2px solid rgba(255,255,255,.55); background: rgba(0,0,0,.2); }
+#stick i { position: absolute; left: 50%; top: 50%; width: 48px; height: 48px; margin: -24px 0 0 -24px; border-radius: 50%; background: rgba(255,255,255,.7); }
+#touch .ios { position: absolute; bottom: calc(var(--b) + 10px); pointer-events: auto; width: 64px; height: 40px; }
+#runBtn { right: var(--r); }
+#useBtn { right: calc(var(--r) + 72px); }
+body.desktop #touch, body.quiz #touch, body.rope #touch { display: none; }
+
+/* You Can Think Pad, laid out like the original: problem screen, marks, Baldi, answer, keypad on the flap. */
+#math { position: fixed; inset: 0; background: rgba(0,0,0,.55); overflow: hidden; }
+.yctp { position: absolute; left: 50%; top: 50%; width: min(128vw, 150vh); aspect-ratio: 4 / 3; transform: translate(-56.5%, -43.5%); container-type: inline-size; }
+.yctp::before { content: ""; position: absolute; inset: 0; background: url(tex/yctp.png) center/100% 100% no-repeat; pointer-events: none; z-index: 1; }
+.hole { position: absolute; background: #fff; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.hole.screen { left: 31.6%; top: 30.5%; width: 37.2%; height: 22%; justify-content: flex-start; padding: 0 2cqw; }
+.hole.m1 { left: 21.7%; top: 30.5%; width: 6.6%; height: 6.2%; }
+.hole.m2 { left: 21.5%; top: 40.2%; width: 5.8%; height: 5.6%; }
+.hole.m3 { left: 21.3%; top: 50.1%; width: 5.4%; height: 5.3%; }
+.hole.face { left: 19.7%; top: 58.9%; width: 15.6%; height: 15%; }
+.hole.answer { left: 38.7%; top: 58.9%; width: 30.1%; height: 15%; }
+#mathText { font-size: 3.4cqw; line-height: 1.25; font-weight: bold; white-space: pre-line; color: #000; }
+#mathText.glitch { animation: shake .08s infinite; }
+@keyframes shake { 50% { transform: translate(2px, -1px); } }
+#mathFace { height: 100%; }
+#mathAnswer { font-size: 7cqw; font-weight: bold; color: #000; }
+.mark { width: 100%; height: 100%; }
+.mark.ok { background: url(tex/check.png) center/contain no-repeat; }
+.mark.bad { background: url(tex/x.png) center/contain no-repeat; }
+.pad { position: absolute; z-index: 2; left: 71.8%; top: 27.5%; width: 21.5%; height: 54%; display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(4, 1fr) 1.25fr; gap: 1.1cqw; }
+.pad .ios { font-size: 3.6cqw; border-radius: 1.4cqw; padding: 0; min-width: 0; }
+.pad .ok { grid-column: 1 / 4; font-size: 4.4cqw; }
+
+/* Playtime's jump rope: the original rope swing over the view, count at the top. */
+#rope { position: fixed; inset: 0; pointer-events: none; }
+#ropeImg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }
+#ropeCount { position: absolute; top: 22%; left: 0; right: 0; text-align: center; color: #fff; font-size: 34px; font-weight: bold; text-shadow: 2px 2px 0 #000, -1px -1px 0 #000; }
+#jumpBtn { position: absolute; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: 140px; height: 48px; font-size: 20px; pointer-events: auto; }
+
+#screen { position: fixed; inset: 0; background: #000 center/contain no-repeat; display: flex; align-items: flex-end; justify-content: center; padding-bottom: 12%; cursor: pointer; }
+#screen.title { background-image: url(tex/title.png); background-color: #fff; }
+#screen.over { background-image: url(tex/gameover.png); }
+#screen.win { background-image: url(tex/win.png); background-color: #fff; }
+#screenText.big { height: 44px; padding: 0 26px; font-size: 18px; border-radius: 10px; }
+#flash { position: fixed; inset: 0; pointer-events: none; background: #f00; opacity: 0; transition: opacity .4s; }

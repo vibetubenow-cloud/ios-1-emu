@@ -1,0 +1,59 @@
+{
+  "source": "all_flash.m68ap.production/manifest",
+  "payloads": [
+    {
+      "name": "LLB.m68ap.RELEASE.img2",
+      "bytes": 51338,
+      "path": "Firmware/all_flash/all_flash.m68ap.production/LLB.m68ap.RELEASE.img2",
+      "format": "IMG2"
+    },
+    {
+      "name": "iBoot.m68ap.RELEASE.img2",
+      "bytes": 145546,
+      "path": "Firmware/all_flash/all_flash.m68ap.production/iBoot.m68ap.RELEASE.img2",
+      "format": "IMG2"
+    },
+    {
+      "name": "DeviceTree.m68ap.img2",
+      "bytes": 43146,
+      "path": "Firmware/all_flash/all_flash.m68ap.production/DeviceTree.m68ap.img2",
+      "format": "IMG2"
+    },
+    {
+      "name": "applelogo.img2",
+      "bytes": 14474,
+      "path": "Firmware/all_flash/all_flash.m68ap.production/applelogo.img2",
+      "format": "IMG2"
+    },
+    {
+      "name": "recoverymode.img2",
+      "bytes": 26762,
+      "path": "Firmware/all_flash/all_flash.m68ap.production/recoverymode.img2",
+      "format": "IMG2"
+    },
+    {
+      "name": "needservice.img2",
+      "bytes": 34954,
+      "path": "Firmware/all_flash/all_flash.m68ap.production/needservice.img2",
+      "format": "IMG2"
+    },
+    {
+      "name": "batterycharging.img2",
+      "bytes": 73866,
+      "path": "Firmware/all_flash/all_flash.m68ap.production/batterycharging.img2",
+      "format": "IMG2"
+    },
+    {
+      "name": "batterylow0.img2",
+      "bytes": 65674,
+      "path": "Firmware/all_flash/all_flash.m68ap.production/batterylow0.img2",
+      "format": "IMG2"
+    },
+    {
+      "name": "batterylow1.img2",
+      "bytes": 73866,
+      "path": "Firmware/all_flash/all_flash.m68ap.production/batterylow1.img2",
+      "format": "IMG2"
+    }
+  ]
+}

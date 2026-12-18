@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111316">
+  <link rel="icon" href="data:,">
+  <title>System Files</title>
+  <link rel="stylesheet" href="recovered.css">
+</head>
+<body>
+  <main class="library">
+    <header class="topbar">
+      <a class="back" href="index.html" aria-label="Back to iPhone OS">‹</a>
+      <div class="wordmark">RECOVERED <span>iPhone OS 1.0</span></div>
+      <div class="count" id="globalCount">loading</div>
+    </header>
+    <nav class="views" aria-label="File collections">
+      <button class="view active" data-view="assets">Assets</button>
+      <button class="view" data-view="system">Filesystem</button>
+      <button class="view" data-view="firmware">Boot files</button>
+    </nav>
+    <section class="controls">
+      <input id="search" type="search" placeholder="Search files" autocomplete="off" spellcheck="false">
+      <div id="filters" class="filters" aria-label="Filter recovered assets"></div>
+    </section>
+    <div class="resultline"><span id="resultCount"></span><span id="sourceCount"></span></div>
+    <section id="results" class="results" aria-live="polite"></section>
+    <div class="moreline"><button id="more" hidden>Show more</button></div>
+  </main>
+  <div id="detail" class="detail" hidden>
+    <div class="shade"></div>
+    <section class="detail-card" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+      <button id="closeDetail" class="close" aria-label="Close">×</button>
+      <div id="detailBody"></div>
+    </section>
+  </div>
+  <script type="module" src="recovered.js"></script>
+</body>
+</html>

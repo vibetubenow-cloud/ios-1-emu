@@ -1,0 +1,40 @@
+{
+  "DeviceClass": "iPhone",
+  "DeviceMap": [
+    {
+      "BoardConfig": "s5l8900xall",
+      "DFUProductID": 4642,
+      "DeviceReleaseNumber": 1,
+      "RecoveryModeProductID": 0
+    },
+    {
+      "BoardConfig": "m68ap",
+      "DFUProductID": 4642,
+      "DeviceReleaseNumber": 4352,
+      "RecoveryModeProductID": 4736
+    }
+  ],
+  "FirmwareDirectory": "Firmware",
+  "ForceNANDErase": true,
+  "ProductBuildVersion": "1A543a",
+  "ProductType": "iPhone1,1",
+  "ProductVersion": "1.0",
+  "RestoreKernelCaches": {
+    "Release": "kernelcache.restore.release.s5l8900xrb"
+  },
+  "RestoreRamDisks": {
+    "User": "694-5259-38.dmg"
+  },
+  "SupportedProductTypeIDs": {
+    "DFU": [
+      304218113,
+      304222464
+    ],
+    "Recovery": [
+      310382848
+    ]
+  },
+  "SystemRestoreImages": {
+    "User": "694-5262-39.dmg"
+  }
+}
